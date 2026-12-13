@@ -13,8 +13,12 @@
         "Filter state resets when switching meetings",
         "Keyboard accessible with proper ARIA labels"
       ],
-      "implementation": ["frontend/src/MinutesPanel.tsx"],
-      "tests": ["frontend/src/workflows.test.tsx"]
+      "implementation": [
+        "frontend/src/MinutesPanel.tsx"
+      ],
+      "tests": [
+        "frontend/src/workflows.test.tsx"
+      ]
     },
     {
       "id": "action-status-counts",
@@ -26,8 +30,12 @@
         "Count only includes action items, not decisions/questions",
         "'All actions' shows total action count"
       ],
-      "implementation": ["frontend/src/MinutesPanel.tsx"],
-      "tests": ["frontend/src/workflows.test.tsx"]
+      "implementation": [
+        "frontend/src/MinutesPanel.tsx"
+      ],
+      "tests": [
+        "frontend/src/workflows.test.tsx"
+      ]
     },
     {
       "id": "filter-visibility-and-capitalization",
@@ -38,8 +46,12 @@
         "Status badges and transition buttons show capitalized status labels (e.g., 'In Progress' instead of 'in progress')",
         "Consistent capitalization with filter dropdown option labels"
       ],
-      "implementation": ["frontend/src/MinutesPanel.tsx"],
-      "tests": ["frontend/src/workflows.test.tsx"]
+      "implementation": [
+        "frontend/src/MinutesPanel.tsx"
+      ],
+      "tests": [
+        "frontend/src/workflows.test.tsx"
+      ]
     },
     {
       "id": "status-capitalization-consistency",
@@ -50,8 +62,13 @@
         "Item Editor status selector shows properly capitalized status labels matching badge display",
         "Consistent capitalization across all components using shared capitalizeStatus function"
       ],
-      "implementation": ["frontend/src/MinutesPanel.tsx", "frontend/src/ItemEditor.tsx"],
-      "tests": ["frontend/src/workflows.test.tsx"]
+      "implementation": [
+        "frontend/src/MinutesPanel.tsx",
+        "frontend/src/ItemEditor.tsx"
+      ],
+      "tests": [
+        "frontend/src/workflows.test.tsx"
+      ]
     }
   ]
 }

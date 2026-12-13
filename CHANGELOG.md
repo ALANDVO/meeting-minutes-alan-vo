@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 - In Progress
+
+- Fixed JSX syntax error: `}}>` changed to `}>` in MinutesPanel.tsx onClick handler
+- Ensured `capitalizeStatus()` function provides consistent capitalization across MinutesPanel and ItemEditor
+- Filter dropdown and status badges now show properly capitalized labels (e.g., 'In Progress' instead of 'in progress')
+
+# Changelog
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
