@@ -147,3 +147,29 @@ def test_cli_preserves_offline_commands(tmp_path):
         elif command=='actions':assert json.loads(r.stdout)[0]['owner']=='Alex'
         elif command=='followups':assert json.loads(r.stdout)[0]['suggested_date']=='2026-10-10'
         else:assert 'write the tests' in r.stdout
+
+
+
+
+def test_named_owner_handles_none_participant():
+    """Test that named_owner handles None values in participants list without crashing.
+    
+    This regression test ensures that when participants list contains None values,
+    the named_owner function filters them out rather than crashing with TypeError.
+    """
+    from app.domain.extraction import named_owner
+    
+    # Test with None in participants - should not crash, should return matching name
+    participants = ['Alex', None, 'Sam']
+    result = named_owner('Alex will deploy', participants)
+    assert result == 'Alex', f"Expected 'Alex', got {result!r}"
+    
+    # Test with multiple Nones
+    participants2 = [None, 'Alex', None]
+    result2 = named_owner('Alex will deploy', participants2)
+    assert result2 == 'Alex', f"Expected 'Alex', got {result2!r}"
+    
+    # Test that normal case still works
+    participants3 = ['Alex', 'Alex Kim', 'Sam']
+    result3 = named_owner('Alex Kim will deploy', participants3)
+    assert result3 == 'Alex Kim', f"Expected 'Alex Kim', got {result3!r}"
