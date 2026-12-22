@@ -18,7 +18,7 @@ NEGATION = re.compile(r"\b(?:not|never|won't|cannot|can't|unless|if|might|maybe)
 
 
 def named_owner(text: str, participants: list[str]) -> str | None:
-    for name in sorted(participants,key=len,reverse=True):
+    for name in sorted([p for p in participants if p is not None],key=len,reverse=True):
         pattern = r'^'+re.escape(name)+r'(?:\s*[-–:]\s*|\s+(?:will|to|shall)\s+)'
         if re.search(pattern,text,re.I):return name
     return None
